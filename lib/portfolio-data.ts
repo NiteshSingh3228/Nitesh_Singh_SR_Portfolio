@@ -78,6 +78,15 @@ export const projects: Project[] = [
     demoLink: 'https://earthquake-damage-prediction-system.vercel.app/',
   },
   {
+    title: 'CalRoad IQ',
+    category: 'MACHINE LEARNING',
+    description: 'AI-powered road-defect detection system classifying potholes, cracks, and waterlogging using computer vision and GeoCLIP, with RQI analysis modeling **~24% traffic speed reduction**.',
+    tags: ['Python', 'AI', 'Computer Vision ', 'GeoCLIP', 'Machine Learning', 'API'],
+    accent: 'gold',
+    link: 'https://github.com/NiteshSingh3228/CalRoad-IQ',
+    demoLink: 'https://calroad-iq-wavrbrgrcrumegmhy7ziyg.streamlit.app/',
+  },
+  {
     title: 'HireMind AI',
     category: 'AI / Full-Stack',
     description:

@@ -31,7 +31,14 @@ tmp/
 
 # OS
 .DS_Store
+**/.DS_Store
 Thumbs.db
+
+# Portfolio: original/duplicate photo files (portrait.png is the canonical one)
+public/Nitesh Singh.png
+public/Nitesh_Singh.png
+public/Nitesh_Singh_.png
+public/portrait_backup.png
 
 # Vercel
 .vercel/
