@@ -1,8 +1,8 @@
 export const profile = {
   name: 'Nitesh Singh',
-  role: 'Data Analytics & Machine Learning',
+  role: 'AI & Machine Learning | Data Analytics',
   tagline:
-    'Computer Science undergraduate with hands-on experience in full-stack ML systems, predictive modeling, and data visualization. Currently building applied analytics skills to solve real-world business problems.',
+    'Computer Science undergraduate with hands-on experience in machine learning, data analytics, and AI applications. Interested in building reliable intelligent systems through practical experimentation, model evaluation, and applied research.',
   location: 'Gurugram, India',
   email: 'niteshsinghsrajput1205@gmail.com',
   resumeUrl: '/Nitesh_Singh.pdf',
@@ -16,14 +16,13 @@ export const profile = {
 
 export const about = {
   intro:
-    'I am a Computer Science undergraduate (CGPA 8.09/10) passionate about turning data into actionable insights.',
+    'I am a third-year Computer Science undergraduate at The NorthCap University (CGPA: 8.09/10), interested in artificial intelligence, machine learning, and data analytics.',
   detail:
-    'With hands-on experience delivering full-stack ML systems like an earthquake damage predictor and a CV-based road defect detector, I care deeply about bridging the gap between complex algorithms and real-world impact.',
+    'My work includes earthquake damage prediction, road-defect analysis and reinforcement learning for traffic optimization. I focus on applying algorithms to practical problems and evaluating their performance and limitations.',
   stats: [
-    { label: 'ML Systems Shipped', value: '2' },
-    { label: 'Data Points Processed', value: '260k+' },
-    { label: 'Hackathons', value: '3' },
-    { label: 'CGPA', value: '8.09' },
+    { label: 'Featured Projects', value: '4' },
+    { label: 'Earthquake Training Records', value: '260k+' },
+    { label: 'CGPA', value: '8.09/10' },
   ],
 }
 
@@ -37,22 +36,87 @@ export const skillGroups: SkillGroup[] = [
   {
     category: 'Programming Languages',
     accent: 'cyan',
-    skills: ['Python', 'Java', 'HTML', 'SQL (MySQL)'],
+    skills: [
+      'Python',
+      'Java',
+      'C (Basic)',
+      'SQL',
+    ],
   },
   {
-    category: 'Data & ML Libraries',
+    category: 'Artificial Intelligence & Machine Learning',
     accent: 'magenta',
-    skills: ['NumPy', 'Pandas', 'Scikit-learn', 'Matplotlib'],
+    skills: [
+      'Scikit-learn',
+      'Supervised Learning',
+      'Unsupervised Learning',
+      'Reinforcement Learning',
+    ],
   },
   {
-    category: 'Analytics & BI Tools',
+    category: 'Data Science & Analytics',
     accent: 'violet',
-    skills: ['Excel', 'Power BI', 'Tableau', 'Jupyter Notebook'],
+    skills: [
+      'NumPy',
+      'Pandas',
+      'Exploratory Data Analysis (EDA)',
+      'Data Cleaning',
+      'Data Preprocessing',
+    ],
   },
   {
-    category: 'Core CS & Tech',
+    category: 'Data Visualization & Business Intelligence',
     accent: 'gold',
-    skills: ['Data Structures & Algorithms', 'Machine Learning', 'Artificial Intelligence', 'Git', 'GitHub'],
+    skills: [
+      'Matplotlib',
+      'Seaborn',
+      'Power BI',
+      'Microsoft Excel',
+    ],
+  },
+  {
+    category: 'Web & Application Development',
+    accent: 'violet',
+    skills: [
+      'HTML',
+      'FastAPI',
+    ],
+  },
+  {
+    category: 'Databases',
+    accent: 'cyan',
+    skills: [
+      'MySQL',
+      'MongoDB (Basic)',
+    ],
+  },
+  {
+    category: 'Developer Tools & MLOps Fundamentals',
+    accent: 'magenta',
+    skills: [
+      'Git',
+      'GitHub',
+      'Docker',
+      'GitHub Actions',
+      'CI/CD',
+      'Jupyter Notebook',
+      'Google Colab',
+      'Vercel',
+      'Linux',
+    ],
+  },
+  {
+    category: 'Core Computer Science',
+    accent: 'gold',
+    skills: [
+      'Data Structures & Algorithms',
+      'Object-Oriented Programming',
+      'Operating Systems',
+      'Computer Networks',
+      'Database Management Systems',
+      'Software Engineering (Basic)',
+      'Probability & Statistics',
+    ],
   },
 ]
 
@@ -79,30 +143,21 @@ export const projects: Project[] = [
   },
   {
     title: 'CalRoad IQ',
-    category: 'MACHINE LEARNING',
-    description: 'AI-powered road-defect detection system classifying potholes, cracks, and waterlogging using computer vision and GeoCLIP, with RQI analysis modeling **~24% traffic speed reduction**.',
+    category: 'Machine Learning',
+    description: 'AI-powered road-defect detection system classifying potholes, cracks, and waterlogging using computer vision and GeoCLIP, with RQI analysis modeling.',
     tags: ['Python', 'AI', 'Computer Vision ', 'GeoCLIP', 'Machine Learning', 'API'],
     accent: 'gold',
     link: 'https://github.com/NiteshSingh3228/CalRoad-IQ',
     demoLink: 'https://calroad-iq-wavrbrgrcrumegmhy7ziyg.streamlit.app/',
   },
   {
-    title: 'HireMind AI',
-    category: 'AI / Full-Stack',
+    title: 'Smart Traffic Signal Optimization',
+    category: 'Reinforcement Learning',
     description:
-      'An AI-powered hiring & screening assistant built for the H2S Data-AI Challenge. Leverages machine learning and data analysis to streamline recruitment workflows.',
-    tags: ['HTML', 'AI', 'Data Analytics', 'Challenge'],
-    accent: 'gold',
-    link: 'https://github.com/NiteshSingh3228/HireMind-AI---H2S--The-Data-AI-Challenge',
-  },
-  {
-    title: 'Health Screening Assistant',
-    category: 'Full-Stack',
-    description:
-      'A full-stack health screening assistant built for the India Run H2S hackathon, enabling intelligent health assessments with a modern TypeScript web interface.',
-    tags: ['TypeScript', 'Full-Stack', 'Health Tech', 'Hackathon'],
-    accent: 'magenta',
-    link: 'https://github.com/NiteshSingh3228/Health-Screening-Assistant---INDIAN-RUN-H2S',
+      'Developed and evaluated Q-Learning and DQN approaches for adaptive traffic signal control using SUMO. Integrated experimental results showed average waiting time decreasing from 12.03 s to 11.57 s and average queue length from 2.36 to 2.26 in simulation.',
+    tags: ['Python', 'Reinforcement Learning', 'Q-Learning', 'DQN', 'SUMO'],
+    accent: 'violet',
+    link: 'https://github.com/NiteshSingh3228/Smart_Traffic_Signal_Optimization_Using_Reinforcement_Learning.git',
   },
   {
     title: 'Supermarket Billing System',
@@ -175,7 +230,7 @@ export const education: Education[] = [
     degree: 'B.Tech in Computer Science Engineering',
     school: 'The NorthCap University, Gurugram',
     period: 'Jul 2024 — Jun 2028 (Expected)',
-    detail: 'CGPA: 8.09 / 10. Focusing on Data Analytics and Machine Learning.',
+    detail: 'CGPA: 8.09/10. Third-year undergraduate with coursework in AI, Machine Learning, Reinforcement Learning, Data Structures, Operating Systems, and Database Management Systems.',
   },
   {
     degree: 'Senior Secondary (Science PCM)',
@@ -189,6 +244,7 @@ export type Certification = {
   title: string
   issuer: string
   year: string
+  badge?: string
   link?: string
   linkText?: string
 }
@@ -196,6 +252,8 @@ export type Certification = {
 export const certifications: Certification[] = [
   { title: 'Data Analytics Job Simulation', issuer: 'Deloitte Australia via Forage', year: '2026', link: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_69c862132b33dcd01d6f1ad3_1774753108709_completion_certificate.pdf' },
   { title: 'Introduction to MS Excel', issuer: 'Simplilearn (Microsoft)', year: '2026', link: 'https://certificates.simplicdn.net/share/10009800_10170731_1774528277445.pdf' },
+  { title: 'Reinforcement Learning', issuer: 'NPTEL • IIT Madras', year: '2026', link: '/NOC26CS134S855401070.jpg' },
+  { title: 'Psychology of Learning', issuer: 'NPTEL • IIT Kharagpur', year: '2026', badge: 'Elite • Top 1% • 100%', link: '/NOC26HS206S355400301 (1).pdf' },
 ]
 
 export type Achievement = {
@@ -228,7 +286,7 @@ export const achievements: Achievement[] = [
   {
     title: 'Orchestrate - Global Hackathon',
     event: 'Participant',
-    placement: 'August 2026 edition - Global Hackathon',
+    placement: 'Global Hackathon',
     accent: 'gold',
     certificate: '/28893388_image.png',
   },

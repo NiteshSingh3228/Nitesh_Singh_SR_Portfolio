@@ -1,13 +1,111 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { GlassCard } from "./GlassCard";
 import { profile } from "@/lib/portfolio-data";
 
 const SOCIAL_LINKS = profile.socials;
 
+type WindowWithWebkitAudio = Window & {
+  webkitAudioContext?: typeof AudioContext;
+};
+
+function getOrCreateAudioContext(
+  ref: React.MutableRefObject<AudioContext | null>
+): AudioContext | null {
+  try {
+    if (!ref.current || ref.current.state === "closed") {
+      const AudioCtx =
+        window.AudioContext || (window as WindowWithWebkitAudio).webkitAudioContext;
+      if (!AudioCtx) return null;
+      ref.current = new AudioCtx();
+    }
+    const ctx = ref.current;
+    if (ctx.state === "suspended") {
+      void ctx.resume();
+    }
+
+    // Silent 10ms pulse inside the submit gesture so the browser keeps
+    // AudioContext unlocked while waiting for the server response.
+    const unlockOsc = ctx.createOscillator();
+    const unlockGain = ctx.createGain();
+    unlockGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    unlockOsc.connect(unlockGain);
+    unlockGain.connect(ctx.destination);
+    unlockOsc.start(ctx.currentTime);
+    unlockOsc.stop(ctx.currentTime + 0.01);
+
+    return ctx;
+  } catch {
+    return null;
+  }
+}
+
+/** Play a clear, resonant bell ding when the message is sent. */
+async function playTransmissionChime(ctx: AudioContext | null) {
+  if (!ctx) return;
+  try {
+    if (ctx.state === "suspended") {
+      await ctx.resume();
+    }
+    const now = ctx.currentTime;
+
+    // Two-chime bell ("ding-ding"): A5 -> E6 with realistic metallic bell partials
+    const strikes = [
+      { baseFreq: 880.0, offset: 0, decay: 0.75, amp: 0.24 },
+      { baseFreq: 1318.51, offset: 0.13, decay: 1.05, amp: 0.28 },
+    ];
+    const partials = [
+      { ratio: 1.0, weight: 1.0, decayScale: 1.0 },
+      { ratio: 2.0, weight: 0.45, decayScale: 0.6 },
+      { ratio: 2.756, weight: 0.22, decayScale: 0.35 },
+    ];
+
+    strikes.forEach(({ baseFreq, offset, decay, amp }) => {
+      const start = now + offset;
+      partials.forEach(({ ratio, weight, decayScale }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const partDuration = decay * decayScale;
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(baseFreq * ratio, start);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(amp * weight, start + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + partDuration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(start);
+        osc.stop(start + partDuration + 0.02);
+      });
+    });
+  } catch {
+    // Ignore audio playback errors so form submission is never disrupted.
+  }
+}
+
 
 export function ContactSection() {
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const bellAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audio = new Audio('/bell.wav');
+    audio.preload = 'auto';
+    audio.volume = 0.9;
+    bellAudioRef.current = audio;
+
+    return () => {
+      audio.pause();
+      bellAudioRef.current = null;
+      if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
+        void audioCtxRef.current.close();
+      }
+    };
+  }, []);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -33,6 +131,24 @@ export function ContactSection() {
     setIsSubmitting(true);
     setStatusMessage(null);
 
+    // Unlock both HTMLAudioElement and AudioContext synchronously within the user submit gesture.
+    const audioCtx = getOrCreateAudioContext(audioCtxRef);
+    const bellAudio = bellAudioRef.current;
+    let unlockPromise: Promise<void> | null = null;
+    if (bellAudio) {
+      bellAudio.muted = true;
+      unlockPromise = bellAudio
+        .play()
+        .then(() => {
+          bellAudio.pause();
+          bellAudio.currentTime = 0;
+          bellAudio.muted = false;
+        })
+        .catch(() => {
+          bellAudio.muted = false;
+        });
+    }
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -45,6 +161,24 @@ export function ContactSection() {
       const data = await response.json();
 
       if (response.ok) {
+        if (unlockPromise) {
+          await unlockPromise;
+        }
+        let playedFile = false;
+        if (bellAudio) {
+          try {
+            bellAudio.muted = false;
+            bellAudio.volume = 0.9;
+            bellAudio.currentTime = 0;
+            await bellAudio.play();
+            playedFile = true;
+          } catch {
+            playedFile = false;
+          }
+        }
+        if (!playedFile) {
+          await playTransmissionChime(audioCtx);
+        }
         setStatusMessage({ type: 'success', text: 'Message transmitted successfully!' });
         setFormData({
           name: "",

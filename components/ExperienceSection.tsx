@@ -87,9 +87,9 @@ export function ExperienceSection() {
         })}
 
         {/* Next Chapter */}
-        <div className="relative pl-12 md:pl-0">
-          <div className="absolute left-4 md:left-1/2 top-6 w-4 h-4 rounded-full bg-white border-4 border-[#E25B38] -translate-x-1/2 z-20 shadow-sm"></div>
-          <div className="max-w-md mx-auto">
+        <div className="relative pl-12 md:pl-0 md:pt-8">
+          <div className="absolute left-4 md:left-1/2 top-6 md:top-0 w-4 h-4 rounded-full bg-white border-4 border-[#E25B38] -translate-x-1/2 z-20 shadow-sm"></div>
+          <div className="max-w-md mx-auto relative z-10">
             <GlassCard className="rounded-3xl p-6 text-center shadow-glass-card">
               <span className="text-[10px] font-bold text-[#E25B38] uppercase tracking-widest block mb-1">
                 FUTURE ROLES

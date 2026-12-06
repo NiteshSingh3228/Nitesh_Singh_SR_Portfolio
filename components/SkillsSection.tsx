@@ -1,5 +1,13 @@
 import React from "react";
 import { GlassCard } from "./GlassCard";
+import { skillGroups } from "@/lib/portfolio-data";
+
+const ACCENT_DOT: Record<string, string> = {
+  cyan: "bg-[#7C6FE8]",
+  magenta: "bg-[#E25B38]",
+  violet: "bg-[#5B8DEF]",
+  gold: "bg-amber-500",
+};
 
 export function SkillsSection() {
   return (
@@ -13,78 +21,31 @@ export function SkillsSection() {
         chosen to move fast without breaking craft.
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Category 1: Programming Languages */}
-        <GlassCard className="rounded-3xl p-7 shadow-glass-card">
-          <div className="flex items-center gap-2 mb-6">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E25B38]"></span>
-            <h3 className="font-bold text-sm tracking-wide text-ink">
-              Programming Languages
-            </h3>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Python
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Java
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              HTML
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              SQL (MySQL)
-            </span>
-          </div>
-        </GlassCard>
-
-        {/* Category 2: Data & ML Libraries */}
-        <GlassCard className="rounded-3xl p-7 shadow-glass-card">
-          <div className="flex items-center gap-2 mb-6">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#7C6FE8]"></span>
-            <h3 className="font-bold text-sm tracking-wide text-ink">
-              Data & ML Libraries
-            </h3>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              NumPy
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Pandas
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Scikit-learn
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Matplotlib
-            </span>
-          </div>
-        </GlassCard>
-
-        {/* Category 3: Analytics & BI Tools */}
-        <GlassCard className="rounded-3xl p-7 shadow-glass-card">
-          <div className="flex items-center gap-2 mb-6">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#5B8DEF]"></span>
-            <h3 className="font-bold text-sm tracking-wide text-ink">
-              Analytics & BI Tools
-            </h3>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Excel
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Power BI
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Tableau
-            </span>
-            <span className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm">
-              Jupyter Notebook
-            </span>
-          </div>
-        </GlassCard>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {skillGroups.map((group) => (
+          <GlassCard key={group.category} className="rounded-3xl p-7 shadow-glass-card">
+            <div className="flex items-center gap-2 mb-6">
+              <span
+                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                  ACCENT_DOT[group.accent] ?? "bg-[#7C6FE8]"
+                }`}
+              ></span>
+              <h3 className="font-bold text-sm tracking-wide text-ink">
+                {group.category}
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {group.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </GlassCard>
+        ))}
       </div>
     </section>
   );

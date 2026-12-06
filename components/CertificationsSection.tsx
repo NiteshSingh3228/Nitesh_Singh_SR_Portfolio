@@ -17,7 +17,14 @@ export function CertificationsSection() {
         {certifications.map((cert) => (
           <GlassCard key={cert.title} className="rounded-3xl p-6 flex flex-col justify-between shadow-glass-card">
             <div>
-              <h3 className="text-base font-bold text-ink mb-1">{cert.title}</h3>
+              <div className="flex items-start justify-between gap-2 mb-1">
+                <h3 className="text-base font-bold text-ink">{cert.title}</h3>
+                {cert.badge && (
+                  <span className="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-bold text-amber-700">
+                    {cert.badge}
+                  </span>
+                )}
+              </div>
               <div className="text-xs text-muted mb-6">
                 {cert.issuer} • {cert.year}
               </div>

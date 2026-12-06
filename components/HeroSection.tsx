@@ -7,7 +7,6 @@ import { profile } from "@/lib/portfolio-data";
 
 export function HeroSection() {
   const badge1Ref = useRef<HTMLDivElement>(null);
-  const badge2Ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,9 +14,6 @@ export function HeroSection() {
         const scrollTop = window.scrollY;
         if (badge1Ref.current) {
           badge1Ref.current.style.transform = `translateY(${scrollTop * 0.04}px) rotate(${scrollTop * 0.01}deg)`;
-        }
-        if (badge2Ref.current) {
-          badge2Ref.current.style.transform = `translateY(${-scrollTop * 0.03}px) rotate(${-scrollTop * -0.01}deg)`;
         }
       }
     };
@@ -40,20 +36,17 @@ export function HeroSection() {
 
           {/* Eyebrow */}
           <div className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-[#E25B38] mb-3">
-            DATA ANALYTICS & MACHINE LEARNING
+            {profile.role}
           </div>
 
           {/* Display Name */}
           <h1 className="text-4xl sm:text-6xl xl:text-7xl font-black text-ink tracking-tight leading-[1.05] mb-5">
-            Nitesh Singh
+            {profile.name}
           </h1>
 
           {/* Subtitle Paragraph */}
           <p className="text-muted text-base sm:text-lg leading-relaxed max-w-xl mb-8 font-normal">
-            Computer Science undergraduate with hands-on experience in
-            full-stack ML systems, predictive modeling, and data visualization.
-            Currently building applied analytics skills to solve real-world
-            business problems.
+            {profile.tagline}
           </p>
 
           {/* Buttons */}
@@ -103,7 +96,7 @@ export function HeroSection() {
             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
             </svg>
-            <span>Gurugram, India</span>
+            <span>{profile.location}</span>
           </div>
         </div>
 
@@ -134,42 +127,6 @@ export function HeroSection() {
                   Computer Science
                 </div>
               </div>
-            </div>
-
-            {/* Floating Glass Badge: Lower Right (Data impact) */}
-            <div
-              ref={badge2Ref}
-              className="absolute -bottom-5 -right-3 sm:-right-5 card-glass rounded-2xl p-3.5 sm:p-4 shadow-glass float-slow-delayed z-20 max-w-[200px] border border-white/90"
-            >
-              <div className="flex items-center justify-between mb-0.5">
-                <span className="text-[10px] font-bold text-muted uppercase tracking-wider">
-                  DATA IMPACT
-                </span>
-                <span className="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full">
-                  +120%
-                </span>
-              </div>
-              <div className="text-base sm:text-lg font-black text-ink leading-tight">
-                260k+ Rows
-              </div>
-              <div className="text-[10px] sm:text-[11px] text-muted font-medium mb-1">
-                Processed & Modeled
-              </div>
-              {/* Mini Sparkline */}
-              <svg className="w-full h-5 text-accentStart" fill="none" viewBox="0 0 100 25">
-                <path
-                  d="M0 20 Q 25 18, 40 10 T 70 12 T 100 3"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="2.5"
-                ></path>
-                <path
-                  d="M0 20 Q 25 18, 40 10 T 70 12 T 100 3 L 100 25 L 0 25 Z"
-                  fill="#7C6FE8"
-                  opacity="0.15"
-                ></path>
-              </svg>
             </div>
 
             {/* Floating Status Pill: Lower Left */}

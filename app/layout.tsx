@@ -15,7 +15,7 @@ const jetBrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Nitesh Singh | Data Analytics & Machine Learning',
+  title: 'Nitesh Singh | AI & Machine Learning',
   description: 'Computer Science undergraduate with hands-on experience in full-stack ML systems, predictive modeling, and data visualization.',
   keywords: [
     'Nitesh Singh',
@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     'data analytics',
   ],
   openGraph: {
-    title: 'Nitesh Singh | Data Analytics & Machine Learning',
+    title: 'Nitesh Singh | AI & Machine Learning',
     description: 'Computer Science undergraduate with hands-on experience in full-stack ML systems, predictive modeling, and data visualization.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nitesh Singh | Data Analytics & Machine Learning',
+    title: 'Nitesh Singh | AI & Machine Learning',
     description: 'Computer Science undergraduate with hands-on experience in full-stack ML systems, predictive modeling, and data visualization.',
   },
 }
