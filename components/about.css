@@ -1,0 +1,311 @@
+#about {
+  --accent: #69f5d3;
+  --outline: #536f76;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: var(--header);
+  background: linear-gradient(180deg, #040e11, #030e12 85%, var(--bg));
+  overflow: clip;
+  padding-block: var(--section-inset);
+}
+.about-contours {
+  position: absolute;
+  z-index: -1;
+  top: -1.2%;
+  right: -2.5%;
+  width: min(18.3vw, 340px);
+  color: #36ccad;
+  stroke-width: 0.8;
+  opacity: 0.45;
+  mask-image: linear-gradient(110deg, transparent 11%, black 61%, transparent 95%);
+}
+.about-inner {
+  container-type: inline-size;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  gap: var(--card-gap) var(--section-inset);
+  grid-template-rows: auto auto;
+  align-content: center;
+}
+.profile-column {
+  grid-row: span 2;
+  align-self: center;
+}
+.profile-frame {
+  position: relative;
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 439/580;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.1cqw, 18px);
+  border: 1px solid var(--outline);
+  background: radial-gradient(ellipse 70% 65% at 50% 46%, #323838, #1b2224 51%, #0b1518 93%);
+  color: var(--accent);
+  font-size: var(--font-stat);
+}
+.portrait img {
+  position: absolute;
+  bottom: 0;
+  height: 102%;
+  width: auto;
+  max-width: none;
+  left: 52.4%;
+  transform: translateX(-50%);
+  clip-path: url(#portrait-frame);
+}
+.profile-status {
+  display: flex;
+  align-items: center;
+  gap: 0.58em;
+  border-radius: 32px;
+  padding: 0.44em 1.05em;
+  position: absolute;
+  white-space: nowrap;
+  bottom: 4.7%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #071213e8;
+  line-height: 1.3;
+  font-size: var(--font-tag);
+  font-weight: 500;
+}
+.profile-status .status-dot {
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0;
+}
+.profile-column .socials {
+  justify-content: center;
+  gap: 0;
+  margin-top: var(--space-8);
+}
+.profile-column .socials a {
+  min-height: 44px;
+  color: var(--ink);
+  position: relative;
+  width: 25%;
+}
+.profile-column .socials a:hover {
+  color: var(--accent);
+}
+.profile-column .socials a + a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: clamp(20px, 2.12cqw, 32px);
+  width: 1px;
+  background: #76969e;
+}
+.profile-column .socials svg {
+  height: auto;
+  width: var(--space-24);
+}
+.bio h2 {
+  color: #f9fbfb;
+  margin-bottom: var(--section-content-gap);
+}
+.bio strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+.bio > p:not(.eyebrow) {
+  color: #f3f6f6;
+  max-width: 69ch;
+}
+.about-details {
+  align-self: start;
+}
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--card-gap);
+}
+.about-cards > *,
+.interests li,
+.stats {
+  border: 1px solid var(--outline);
+  border-radius: clamp(12px, 1.12cqw, 16px);
+  background: linear-gradient(112deg, #1322274f, #0c191d59);
+}
+.about-cards > * {
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-padding);
+}
+.about-cards a:hover {
+  border-color: var(--accent);
+}
+.about-cards h3 {
+  display: flex;
+  align-items: center;
+  letter-spacing: normal;
+  gap: var(--space-12);
+  font-size: var(--font-meta);
+  font-weight: 500;
+  margin-bottom: var(--space-12);
+}
+.about-cards h3::before {
+  content: '';
+  background: #789098;
+  width: 1px;
+  height: 1.38em;
+}
+.about-cards svg {
+  order: -1;
+  height: auto;
+  color: var(--accent);
+  stroke-width: 1.25;
+  width: var(--icon-size);
+}
+.about-cards strong {
+  font-size: var(--font-company);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.about-cards span {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: var(--font-secondary);
+  margin-top: var(--space-4);
+}
+.interests-heading {
+  font-size: var(--font-company);
+  margin-block: var(--card-gap) var(--space-12);
+}
+.interests {
+  display: flex;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+.interests li {
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+  border-radius: clamp(10px, 1cqw, 14px);
+  gap: var(--space-8);
+  min-height: var(--space-48);
+  font-size: var(--font-secondary);
+  padding: var(--space-8);
+}
+.interests svg {
+  height: auto;
+  color: var(--accent);
+  stroke-width: 1.55;
+  width: var(--space-24);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  border-radius: clamp(14px, 1.38cqw, 21px);
+  padding: var(--card-gap);
+  margin-top: var(--card-gap);
+}
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  position: relative;
+  gap: var(--space-4);
+}
+.stats div + div::before {
+  position: absolute;
+  content: '';
+  width: 1px;
+  height: 90%;
+  left: 0;
+  top: 5%;
+  background: #72959d;
+}
+.stats dd {
+  font: var(--stat-type);
+  letter-spacing: var(--tracking-title);
+  color: var(--accent);
+}
+.stats dt {
+  text-align: center;
+  color: #d6dfe0;
+  font-size: var(--font-meta);
+  line-height: var(--leading-meta);
+}
+@container portfolio (min-width: 761px) and (max-width: 1120px) {
+  .about-layout {
+    gap: var(--card-gap) 4%;
+    grid-template-columns: 34% minmax(0, 1fr);
+    align-items: center;
+    grid-template-rows: auto auto;
+  }
+  .profile-column {
+    grid-row: auto;
+  }
+  .about-details {
+    grid-column: span 2;
+  }
+}
+@container portfolio (max-width: 760px) {
+  .about-contours {
+    width: 42%;
+    right: -14%;
+  }
+  .about-layout {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: var(--space-24);
+  }
+  .bio {
+    order: -1;
+  }
+  .profile-column {
+    width: min(84%, 300px);
+    margin-inline: auto;
+  }
+  .profile-column .socials {
+    margin-top: var(--space-8);
+  }
+  .about-details {
+    width: 100%;
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) 0;
+    padding: var(--space-20) var(--space-4);
+  }
+  .stats div:nth-child(3)::before {
+    display: none;
+  }
+}
+
+@container portfolio (max-width: 960px) {
+  .interests {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container portfolio (max-width: 390px) {
+  .interests {
+    gap: var(--space-8);
+  }
+  .interests li {
+    padding-inline: var(--space-4);
+    font-size: var(--font-tag);
+    gap: var(--space-4);
+  }
+  .interests svg {
+    width: var(--space-20);
+  }
+}
+
+@container portfolio (max-width: 600px) {
+  .about-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

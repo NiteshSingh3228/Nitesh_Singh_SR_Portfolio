@@ -1,0 +1,8 @@
+private-originals/
+.tmp/
+test-results/
+playwright-report/
+.env
+.env.*
+*.tsbuildinfo
+SECURITY_AUDIT.md

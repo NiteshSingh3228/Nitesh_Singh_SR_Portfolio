@@ -1,52 +1,113 @@
-import React from "react";
-import { GlassCard } from "./GlassCard";
-import { skillGroups } from "@/lib/portfolio-data";
+'use client'
 
-const ACCENT_DOT: Record<string, string> = {
-  cyan: "bg-[#7C6FE8]",
-  magenta: "bg-[#E25B38]",
-  violet: "bg-[#5B8DEF]",
-  gold: "bg-amber-500",
-};
+import { useState } from 'react'
+import { RotateCcw, Search } from 'lucide-react'
+import { experiences, projects, skillEvidence, skillGroups } from '@/lib/portfolio-data'
+import { TextLink } from './Elements'
+
+const examples = [
+  ...projects,
+  ...experiences.map((e) => ({ id: e.id, title: e.company })),
+  { id: 'github', title: 'GitHub repositories' },
+]
 
 export function SkillsSection() {
+  const [group, setGroup] = useState('All')
+  const [search, setSearch] = useState('')
+  const [choice, setChoice] = useState('')
+  const term = search.toLowerCase().trim()
+  const filtered = skillGroups
+    .filter((g) => group === 'All' || g.name === group)
+    .map((g) => ({ ...g, skills: g.skills.filter((s) => (g.name + ' ' + s).toLowerCase().includes(term)) }))
+    .filter((g) => g.skills.length)
+  const skills = filtered.flatMap((g) => g.skills)
+  const selected = skills.includes(choice) ? choice : skills[0]
+  const linked = examples.filter((item) => skillEvidence[item.id]?.includes(selected))
   return (
-    <section className="py-14 w-full" id="skills">
-      <div className="eyebrow-tag mb-2">02 —— SKILLS</div>
-      <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-3">
-        Tools in my constellation
-      </h2>
-      <p className="text-muted text-base max-w-2xl mb-8 font-normal">
-        A stack that spans product engineering, machine learning, and design —
-        chosen to move fast without breaking craft.
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {skillGroups.map((group) => (
-          <GlassCard key={group.category} className="rounded-3xl p-7 shadow-glass-card">
-            <div className="flex items-center gap-2 mb-6">
-              <span
-                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                  ACCENT_DOT[group.accent] ?? "bg-[#7C6FE8]"
-                }`}
-              ></span>
-              <h3 className="font-bold text-sm tracking-wide text-ink">
-                {group.category}
-              </h3>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {group.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-4 py-2 rounded-xl bg-white/70 border border-white text-xs font-semibold text-ink shadow-sm"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </GlassCard>
-        ))}
+    <section id="skills" className="wrap chapter">
+      <div className="section-header">
+        <h2 className="heading">Skills in practice</h2>
+        <div className="toolbar">
+          <label className="search">
+            <Search size={17} />
+            <input
+              type="search"
+              aria-label="Search skills"
+              placeholder="Search skills"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value)
+                setChoice('')
+              }}
+            />
+          </label>
+          <select
+            aria-label="Skill group"
+            value={group}
+            onChange={(e) => {
+              setGroup(e.target.value)
+              setChoice('')
+            }}
+          >
+            {['All', ...skillGroups.map((g) => g.name)].map((name) => (
+              <option value={name} key={name}>
+                {name === 'All' ? 'All groups' : name}
+              </option>
+            ))}
+          </select>
+          <button
+            className="btn sm"
+            onClick={() => {
+              setChoice('')
+              setSearch('')
+              setGroup('All')
+            }}
+          >
+            <RotateCcw size={15} />
+            Reset
+          </button>
+        </div>
+      </div>
+      <div className="skill-grid">
+        <ul className="skill-list" aria-label="Skills by group">
+          {filtered.map(({ name, skills }) => (
+            <li key={name}>
+              <small>{name}</small>
+              <div className="tags" role="group" aria-label={name}>
+                {skills.map((skill) => (
+                  <button key={skill} aria-pressed={selected === skill} onClick={() => setChoice(skill)}>
+                    {skill}
+                  </button>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <aside aria-live="polite">
+          {selected ? (
+            <>
+              <small>Selected skill</small>
+              <h3>{selected}</h3>
+              {linked.length ? (
+                <>
+                  {linked.map((item) => (
+                    <TextLink key={item.id} href={'#' + item.id}>
+                      {item.title}
+                    </TextLink>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <p>I’m developing this skill through coursework and practice.</p>
+                  <TextLink href="#education">Education</TextLink>
+                </>
+              )}
+            </>
+          ) : (
+            <p>No matching skills. Try another search or reset the filters.</p>
+          )}
+        </aside>
       </div>
     </section>
-  );
+  )
 }

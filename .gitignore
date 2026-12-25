@@ -8,6 +8,7 @@ node_modules/
 
 # Next.js
 .next/
+*.tsbuildinfo
 out/
 
 # Build
@@ -72,3 +73,8 @@ __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 .snowflake/
 .v0-trash/
+# Local originals and browser evidence
+/private-originals/
+/SECURITY_AUDIT.md
+/test-results/
+/playwright-report/

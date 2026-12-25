@@ -1,50 +1,134 @@
-import React from "react";
-import { GlassCard } from "./GlassCard";
-import { education } from "@/lib/portfolio-data";
+'use client'
 
-// Mortarboard/graduation cap SVG (replaces 🎓)
-function GraduationCapIcon({ className = "" }: { className?: string }) {
+import { useEffect, useRef } from 'react'
+import Image from 'next/image'
+import { BookOpen, GraduationCap, School } from 'lucide-react'
+import { degree, degreePeriod, education } from '@/lib/portfolio-data'
+import { Contours } from './Elements'
+import { useScene } from './SceneProvider'
+import styles from './EducationSection.module.css'
+
+const [university, ...schools] = education
+
+// Keep the selectable final grade in the layout. Only the temporary counter changes.
+function Score({ value }: { value: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-      <path d="M6 12v5c3 3 9 3 12 0v-5" />
-    </svg>
-  );
+    <strong className={styles.score}>
+      <span>{value}</span>
+      <span aria-hidden="true" />
+    </strong>
+  )
 }
 
-const ACCENT = ["text-[#7C6FE8] bg-purple-50", "text-[#5B8DEF] bg-blue-50"];
-const DATE_COLOR = ["text-[#7C6FE8]", "text-[#5B8DEF]"];
+function countUp(score: HTMLElement) {
+  const counter = score.lastElementChild
+  const parts = /^(\d+(?:\.(\d+))?)(.*)$/.exec(score.firstElementChild?.textContent ?? '')
+  if (!counter || !parts) return
+  const [, digits, decimals = '', suffix] = parts
+  const numeric = Number(digits)
+  const start = performance.now()
+  const timer = window.setInterval(() => {
+    const progress = Math.min(1, (performance.now() - start) / 720)
+    if (progress === 1) {
+      finish()
+      return
+    }
+    counter.textContent = (numeric * (1 - (1 - progress) ** 3)).toFixed(decimals.length) + suffix
+  }, 32)
+  function finish() {
+    window.clearInterval(timer)
+    if (counter) counter.textContent = ''
+  }
+  return finish
+}
 
 export function EducationSection() {
-  return (
-    <section className="py-14 w-full" id="education">
-      <div className="eyebrow-tag mb-2">05 —— EDUCATION</div>
-      <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-8">
-        Where I calibrated
-      </h2>
+  const section = useRef<HTMLElement>(null)
+  const { quick, paused } = useScene()
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {education.map((edu, i) => (
-          <GlassCard
-            key={edu.degree}
-            className="rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-glass-card"
-          >
-            <div>
-              <div className={`w-10 h-10 rounded-2xl ${ACCENT[i % ACCENT.length]} flex items-center justify-center mb-4`}>
-                <GraduationCapIcon className="w-5 h-5" />
-              </div>
-              <div className={`text-[11px] font-bold ${DATE_COLOR[i % DATE_COLOR.length]} uppercase tracking-wider mb-2`}>
-                {edu.period.toUpperCase()}
-              </div>
-              <h3 className="text-xl font-bold text-ink mb-1">{edu.degree}</h3>
-              <div className="text-sm font-semibold text-muted mb-4">{edu.school}</div>
-              <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
-                {edu.detail}
-              </p>
+  useEffect(() => {
+    if (quick || paused || !('IntersectionObserver' in window)) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    if (reduced.matches) return
+    const stop: (() => void)[] = []
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+        if (!(target instanceof HTMLElement)) continue
+        target.dataset.entered = 'true'
+        if (target.classList.contains(styles.score)) {
+          const finish = countUp(target)
+          if (finish) stop.push(finish)
+        }
+      }
+    })
+    section
+      .current!.querySelectorAll(`.${styles.heading}, article, .${styles.score}, .${styles.campus}`)
+      .forEach((element) => {
+        if (!element.hasAttribute('data-entered')) observer.observe(element)
+      })
+    function cancel() {
+      observer.disconnect()
+      stop.forEach((finish) => finish())
+    }
+    reduced.addEventListener('change', cancel)
+    return () => {
+      reduced.removeEventListener('change', cancel)
+      cancel()
+    }
+  }, [quick, paused])
+
+  return (
+    <section ref={section} className={styles.education} id="education" aria-labelledby="education-heading">
+      <Contours className={styles.contours} />
+      <div className={`wrap ${styles.container}`}>
+        <div className={styles.heading}>
+          <p className="eyebrow">Education</p>
+          <h2 id="education-heading">Academic Journey</h2>
+        </div>
+        <article className={styles.feature}>
+          <div className={styles.copy}>
+            <div className={styles.meta}>
+              <GraduationCap aria-hidden />
+              <span>{degreePeriod}</span>
+              <span className={styles.badge}>{degree.status}</span>
             </div>
-          </GlassCard>
-        ))}
+            <h3>{university.title}</h3>
+            <p className={styles.institution}>{university.school}</p>
+            <p className={styles.expected}>Expected graduation · {degree.graduation}</p>
+            <div className={styles.result}>
+              <Score value={university.grade} />
+              <span>{university.note}</span>
+            </div>
+          </div>
+          <Image
+            className={styles.campus}
+            src="/images/education/ncu-architecture.png"
+            alt=""
+            width={1774}
+            height={887}
+            unoptimized
+          />
+        </article>
+        <div className={styles.schools}>
+          {schools.map((school, index) => {
+            const Icon = index === 0 ? BookOpen : School
+            return (
+              <article key={school.title}>
+                <div className={styles.meta}>
+                  <Icon aria-hidden />
+                  <span>{school.year}</span>
+                  <span className={styles.badge}>{school.note}</span>
+                </div>
+                <h3>{school.title}</h3>
+                <p>{school.school}</p>
+                <Score value={school.grade} />
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
-  );
+  )
 }

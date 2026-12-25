@@ -1,56 +1,44 @@
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
+import Script from 'next/script'
+import { siteOrigin } from '@/lib/site'
+import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-})
+const title = 'Nitesh Singh | Applied ML & Data Analytics'
+const description =
+  'Computer science undergraduate in Gurugram. Explore my work on earthquake damage, road defects, traffic signals and sales data.'
 
 export const metadata: Metadata = {
-  title: 'Nitesh Singh | AI & Machine Learning',
-  description: 'Computer Science undergraduate with hands-on experience in full-stack ML systems, predictive modeling, and data visualization.',
-  keywords: [
-    'Nitesh Singh',
-    'portfolio',
-    'developer',
-    'machine learning',
-    'data analytics',
-  ],
-  openGraph: {
-    title: 'Nitesh Singh | AI & Machine Learning',
-    description: 'Computer Science undergraduate with hands-on experience in full-stack ML systems, predictive modeling, and data visualization.',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Nitesh Singh | AI & Machine Learning',
-    description: 'Computer Science undergraduate with hands-on experience in full-stack ML systems, predictive modeling, and data visualization.',
-  },
+  title,
+  description,
+  alternates: { canonical: siteOrigin },
+  openGraph: { title, description, type: 'website', url: siteOrigin },
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#F3F0FA',
-  width: 'device-width',
-  initialScale: 1,
-}
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#080f12' }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`scroll-smooth ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}>
-      <body className="relative min-h-screen selection:bg-[#DDD4F8] selection:text-[#121217] font-sans">
+    <html lang="en">
+      <body>
+        <Script id="home-on-refresh" strategy="beforeInteractive">
+          {`
+            if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+              const previous = history.scrollRestoration
+              history.scrollRestoration = 'manual'
+              if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+              window.scrollTo(0, 0)
+              // Chrome can restore the previous offset just after pageshow.
+              const finishReload = () => requestAnimationFrame(() => {
+                window.scrollTo(0, 0)
+                history.scrollRestoration = previous
+              })
+              if (document.readyState === 'complete') finishReload()
+              else window.addEventListener('pageshow', finishReload, { once: true })
+            }
+          `}
+        </Script>
         {children}
       </body>
     </html>

@@ -1,0 +1,123 @@
+/* One rem-based scale. Each step grows by at most 1px at the default root
+   size, first from 430 to 768px, then from 768 to 1280px. */
+:root {
+  --tablet-step: clamp(0rem, (100vw - 26.875rem) / 338, 0.0625rem);
+  --desktop-step: clamp(0rem, (100vw - 48rem) / 512, 0.0625rem);
+  --font-hero: calc(2.75rem + 16 * var(--tablet-step) + 12 * var(--desktop-step));
+  --font-subtitle: calc(1.25rem + 4 * var(--tablet-step) + 4 * var(--desktop-step));
+  --font-section-title: calc(2rem + 6 * var(--tablet-step) + 6 * var(--desktop-step));
+  --font-subsection-title: calc(1.4375rem + 3 * var(--tablet-step) + 4 * var(--desktop-step));
+  --font-card-title: calc(1.25rem + 2 * var(--tablet-step) + 2 * var(--desktop-step));
+  --font-company: calc(1.0625rem + var(--tablet-step) + 2 * var(--desktop-step));
+  --font-body: calc(1rem + var(--desktop-step));
+  --font-secondary: calc(0.9375rem + var(--desktop-step));
+  --font-navigation: var(--font-secondary);
+  --font-button: var(--font-secondary);
+  --font-tag: calc(0.8125rem + var(--tablet-step));
+  --font-eyebrow: calc(0.75rem + var(--tablet-step) + var(--desktop-step));
+  --font-stat: calc(1.75rem + 4 * var(--tablet-step) + 4 * var(--desktop-step));
+  --font-meta: calc(0.875rem + var(--desktop-step));
+  --font-label: calc(0.875rem + var(--tablet-step));
+  --font-input: 1rem;
+  --font-footer: 0.875rem;
+
+  --leading-heading: 1.15;
+  --leading-title: 1.25;
+  --leading-body: 1.65;
+  --leading-description: 1.55;
+  --leading-meta: 1.45;
+  --tracking-heading: -0.035em;
+  --tracking-title: -0.023em;
+  --stat-type: 600 var(--font-stat)/1.15 var(--sans);
+
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-80: 5rem;
+  --space-96: 6rem;
+
+  --container-width: 82.5rem;
+  --container-padding: clamp(var(--space-16), 5%, var(--space-80));
+  --content-width: min(var(--container-width), 100% - 2 * var(--container-padding));
+  --section-gap: calc(3.5rem + 16 * var(--tablet-step) + 24 * var(--desktop-step));
+  --section-inset: calc(var(--section-gap) / 2);
+  --section-content-gap: calc(var(--space-32) + 8 * var(--desktop-step));
+  --card-gap: calc(var(--space-16) + 4 * var(--tablet-step) + 4 * var(--desktop-step));
+  --card-padding: calc(var(--space-20) + 4 * var(--tablet-step) + 8 * var(--desktop-step));
+  --icon-size: calc(1.75rem + 4 * var(--tablet-step) + 4 * var(--desktop-step));
+  --control-height: 2.75rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: var(--font-hero);
+  line-height: 1.09;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+main h2 {
+  font-size: var(--font-section-title);
+  font-weight: 680;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+main h2::after {
+  content: '';
+  display: inline-block;
+  width: 0.185em;
+  height: 0.185em;
+  margin-left: 0.055em;
+  border-radius: 50%;
+  background: var(--accent, var(--mint));
+}
+h3,
+h4 {
+  font-weight: 600;
+  line-height: var(--leading-title);
+  letter-spacing: var(--tracking-title);
+}
+h3 {
+  font-size: var(--font-card-title);
+}
+h4 {
+  font-size: var(--font-company);
+}
+p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+p + p {
+  margin-top: var(--space-16);
+}
+.eyebrow,
+small,
+.scene-bar {
+  font: 500 var(--font-eyebrow)/var(--leading-meta) var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.eyebrow {
+  color: var(--accent, var(--mint));
+  margin-bottom: var(--space-8);
+}
+.heading {
+  margin-bottom: var(--section-content-gap);
+}
+.intro {
+  color: #dae4e5;
+  max-width: 65ch;
+}
