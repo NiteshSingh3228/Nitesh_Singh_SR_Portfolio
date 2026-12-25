@@ -113,8 +113,8 @@ export function Preview({
               <p>{item.detail}</p>
               {item.image && !missing && (
                 <Image
-                  width={item.image.includes('resume') ? 912 : 1360}
-                  height={item.image.includes('resume') ? 1180 : 619}
+                  width={item.image.includes('resume') ? 1191 : 1360}
+                  height={item.image.includes('resume') ? 1685 : 619}
                   unoptimized
                   src={item.image}
                   alt={item.title + ' document'}
