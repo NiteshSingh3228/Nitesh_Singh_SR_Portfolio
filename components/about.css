@@ -1,10 +1,10 @@
 #about {
-  --accent: #69f5d3;
-  --outline: #536f76;
+  --accent: var(--mint);
+  --outline: var(--rule);
   position: relative;
   isolation: isolate;
   scroll-margin-top: var(--header);
-  background: linear-gradient(180deg, #040e11, #030e12 85%, var(--bg));
+  background: radial-gradient(ellipse at 20% 50%, #16283c, var(--bg) 64%);
   overflow: clip;
   padding-block: var(--section-inset);
 }
@@ -14,9 +14,9 @@
   top: -1.2%;
   right: -2.5%;
   width: min(18.3vw, 340px);
-  color: #36ccad;
+  color: #82bee4;
   stroke-width: 0.8;
-  opacity: 0.45;
+  opacity: 0.25;
   mask-image: linear-gradient(110deg, transparent 11%, black 61%, transparent 95%);
 }
 .about-inner {
@@ -44,7 +44,9 @@
   overflow: hidden;
   border-radius: clamp(12px, 1.1cqw, 18px);
   border: 1px solid var(--outline);
-  background: radial-gradient(ellipse 70% 65% at 50% 46%, #323838, #1b2224 51%, #0b1518 93%);
+  background:
+    linear-gradient(180deg, #17314a66, #0b1d35ca),
+    url('/images/glacier.webp') 62% center / cover;
   color: var(--accent);
   font-size: var(--font-stat);
 }
@@ -128,14 +130,12 @@
 .about-cards > *,
 .interests li,
 .stats {
-  border: 1px solid var(--outline);
-  border-radius: clamp(12px, 1.12cqw, 16px);
-  background: linear-gradient(112deg, #1322274f, #0c191d59);
+  border-top: 1px solid var(--outline);
 }
 .about-cards > * {
   display: flex;
   flex-direction: column;
-  padding: var(--card-padding);
+  padding: var(--card-padding) 0 var(--space-8);
 }
 .about-cards a:hover {
   border-color: var(--accent);
@@ -189,7 +189,7 @@
   justify-content: center;
   align-items: center;
   font-weight: 500;
-  border-radius: clamp(10px, 1cqw, 14px);
+  border-top: none;
   gap: var(--space-8);
   min-height: var(--space-48);
   font-size: var(--font-secondary);
@@ -205,7 +205,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  border-radius: clamp(14px, 1.38cqw, 21px);
+  border-bottom: 1px solid var(--outline);
   padding: var(--card-gap);
   margin-top: var(--card-gap);
 }
@@ -223,7 +223,7 @@
   height: 90%;
   left: 0;
   top: 5%;
-  background: #72959d;
+  background: #425571;
 }
 .stats dd {
   font: var(--stat-type);

@@ -1,6 +1,6 @@
 import { projects } from '@/lib/portfolio-data'
 import { MotionButton } from './SceneProvider'
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown, Expand } from 'lucide-react'
 
 const chapters = [
   { id: 'seismic', label: 'Damage grades', value: 'Low  ·  Moderate  ·  High' },
@@ -12,7 +12,9 @@ const chapters = [
   },
 ]
 
-export function ProjectFlight() {
+type Project = (typeof projects)[number]
+
+export function ProjectFlight({ onInspect }: { onInspect: (project: Project) => void }) {
   return (
     <div className="project-flight">
       <div className="flight-controls">
@@ -23,24 +25,41 @@ export function ProjectFlight() {
         <MotionButton />
       </div>
       <div className="stage">
-        <div className="flight-art" data-scene="projects" aria-hidden="true" />
+        <div className="stage-inner">
+          <div className="flight-art" data-scene="projects" aria-hidden="true" />
+        </div>
       </div>
       <div className="chapters">
-        {chapters.map(({ id, label, value }) => {
+        {chapters.map(({ id, label, value }, index) => {
           const project = projects.find((item) => item.id === id)!
           return (
             <article key={id} data-chapter={id}>
               <div>
-                <small>{project.category}</small>
+                <small className="project-category">
+                  0{index + 1} <i /> {project.category}
+                </small>
                 <h3>{project.title}</h3>
                 <p>{project.work}</p>
                 <div className="readout">
                   <small>{label}</small>
                   {value}
                 </div>
-                <a className="text-link" href={'#' + id}>
-                  Project details <ArrowDown size={16} />
-                </a>
+                <div className="chapter-actions">
+                  <a className="text-link" href={'#' + id}>
+                    Project details <ArrowDown size={16} />
+                  </a>
+                  <button
+                    type="button"
+                    className="inspect"
+                    onClick={() => onInspect(project)}
+                    aria-label={'Explore ' + project.title}
+                    aria-haspopup="dialog"
+                  >
+                    <span>
+                      <Expand size={16} /> Open case study
+                    </span>
+                  </button>
+                </div>
               </div>
             </article>
           )

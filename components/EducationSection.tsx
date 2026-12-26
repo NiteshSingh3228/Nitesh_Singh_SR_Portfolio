@@ -57,17 +57,13 @@ export function EducationSection() {
         observer.unobserve(target)
         if (!(target instanceof HTMLElement)) continue
         target.dataset.entered = 'true'
-        if (target.classList.contains(styles.score)) {
-          const finish = countUp(target)
-          if (finish) stop.push(finish)
-        }
+        const finish = countUp(target)
+        if (finish) stop.push(finish)
       }
     })
-    section
-      .current!.querySelectorAll(`.${styles.heading}, article, .${styles.score}, .${styles.campus}`)
-      .forEach((element) => {
-        if (!element.hasAttribute('data-entered')) observer.observe(element)
-      })
+    section.current!.querySelectorAll(`.${styles.score}`).forEach((element) => {
+      if (!element.hasAttribute('data-entered')) observer.observe(element)
+    })
     function cancel() {
       observer.disconnect()
       stop.forEach((finish) => finish())
@@ -102,14 +98,19 @@ export function EducationSection() {
               <span>{university.note}</span>
             </div>
           </div>
-          <Image
-            className={styles.campus}
-            src="/images/education/ncu-architecture.png"
-            alt=""
-            width={1774}
-            height={887}
-            unoptimized
-          />
+          <picture>
+            <source type="image/webp" media="(max-width: 480px) and (max-resolution: 2dppx)"
+              srcSet="/images/education/campus-960.webp" />
+            <source type="image/webp" srcSet="/images/education/campus-1774.webp" />
+            <Image
+              className={styles.campus}
+              src="/images/education/ncu-architecture.png"
+              alt=""
+              width={1774}
+              height={887}
+              unoptimized
+            />
+          </picture>
         </article>
         <div className={styles.schools}>
           {schools.map((school, index) => {

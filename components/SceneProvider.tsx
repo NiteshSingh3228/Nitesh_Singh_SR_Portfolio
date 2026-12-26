@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
 } from 'react'
 import { Pause, Play } from 'lucide-react'
+import { installCursor } from './cursor'
 import { startScenes } from './scenes'
 
 const key = 'ns:motion'
@@ -57,6 +58,7 @@ export function SceneProvider({ children }: { children: React.ReactNode }) {
       hash?.scrollIntoView()
     }
   }, [quick])
+  useEffect(installCursor, [])
   useEffect(() => startScenes(quick), [quick])
   function toggleQuick() {
     // Preserve the reader's position when changing the height of the sticky sequence.
@@ -82,7 +84,9 @@ export function SceneProvider({ children }: { children: React.ReactNode }) {
   }
   return (
     <Context.Provider value={{ quick, paused, toggleQuick, togglePause }}>
-      <div className={quick ? 'compact' : 'immersive'}>{children}</div>
+      <div className={quick ? 'compact' : 'immersive'} data-paused={paused || undefined}>
+        {children}
+      </div>
     </Context.Provider>
   )
 }

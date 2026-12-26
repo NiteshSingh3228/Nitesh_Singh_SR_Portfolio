@@ -17,16 +17,22 @@ export function NavigationDock() {
   const { quick, toggleQuick } = useScene()
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
+    let previous = ''
     function update() {
+      bar.current?.toggleAttribute('data-scrolled', scrollY > 22)
       const height = document.documentElement.scrollHeight - innerHeight
       bar.current?.style.setProperty('--progress', String(Math.min(1, scrollY / (height || 1))))
-      const current = sections
-        .filter((s) => s.getBoundingClientRect().top <= Math.max(100, innerHeight * 0.28))
-        .at(-1)
-      setActive(scrollY >= height - 2 ? 'contact' : current?.id || 'hero')
+      const threshold = Math.max(100, innerHeight * 0.28)
+      const current = sections.findLast((s) => s.getBoundingClientRect().top <= threshold)
+      const id = scrollY >= height - 2 ? 'contact' : current?.id || 'hero'
+      if (id !== previous) {
+        previous = id
+        setActive(id)
+      }
     }
     const observer = new ResizeObserver(update)
     observer.observe(document.body)
+    update()
     window.addEventListener('scroll', update, { passive: true })
     function outside(event: Event) {
       if (!dropdown.current?.contains(event.target as Node)) setOpen(false)

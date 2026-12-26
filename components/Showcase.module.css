@@ -1,10 +1,10 @@
 .section[id] {
-  --accent: #6cf7d5;
+  --accent: var(--mint);
   position: relative;
   isolation: isolate;
   overflow: clip;
   scroll-margin-top: var(--header);
-  background: linear-gradient(var(--bg), #020e10 15%, #020e10 87%, var(--bg));
+  background: linear-gradient(var(--bg), #0b1724 15%, #0b1724 87%, var(--bg));
   color: #f6f8fa;
   padding-block: var(--section-inset);
 }
@@ -19,8 +19,8 @@
   right: 0;
   top: -4%;
   stroke-width: 0.9;
-  color: #21b997;
-  opacity: 0.46;
+  color: #6ca2cc;
+  opacity: .27;
   mask-image: linear-gradient(135deg, transparent 18%, #000 60%, transparent 96%);
 }
 .heading {
@@ -44,9 +44,9 @@
 }
 .section article {
   position: relative;
-  border: 1px solid #89eed5cb;
+  border: 1px solid #b5daff42;
   border-radius: clamp(16px, 1.4cqw, 21px);
-  background: radial-gradient(ellipse at 52% 0%, #0c574946, transparent 78%), #031516;
+  background: radial-gradient(ellipse at 52% 0%, #41658c40, transparent 78%), #0e1c2b;
   padding: var(--card-padding);
 }
 .jobs article {
@@ -95,7 +95,7 @@
   font-size: var(--font-meta);
 }
 .metrics div + div {
-  border-left: 1px solid #72dac6;
+  border-left: 1px solid #577598;
   margin-left: var(--card-padding);
   padding-left: var(--card-padding);
 }
@@ -184,6 +184,7 @@
   margin-block: auto;
 }
 .stage {
+  filter: hue-rotate(42deg) saturate(.75);
   position: absolute;
   inset: 0 0 0 66%;
   pointer-events: none;
@@ -197,8 +198,8 @@
   grid-template-columns: 1.19fr 1fr;
 }
 .events article {
-  background: radial-gradient(ellipse at 22% 7%, #0c47362e, transparent 78%), #021415;
-  border-color: #b5e2d9ce;
+  background: radial-gradient(ellipse at 22% 7%, #31527640, transparent 78%), #0e1c2b;
+  border-color: #b5daff42;
 }
 .events .meta {
   color: var(--accent);

@@ -33,10 +33,10 @@ test('type hierarchy and content edges stay consistent from phones to wide monit
     expect(result.headings).toBe(1)
     expect(result.aligned).toBe(true)
     expect(result.overflow).toBeLessThanOrEqual(1)
-    if (width >= 1280) expect(result.sizes).toEqual([72, 44, 24, 17, 36])
-    if (width === 1024) expect(result.sizes).toEqual([66, 41, 23, 16.5, 34])
+    if (width >= 1280) expect(result.sizes).toEqual([92, 44, 24, 17, 36])
+    if (width === 1024) expect(result.sizes).toEqual([76, 41, 23, 16.5, 34])
     if (width === 768) expect(result.sizes).toEqual([60, 38, 22, 16, 32])
-    if (width <= 430) expect(result.sizes).toEqual([44, 32, 20, 16, 28])
+    if (width <= 430) expect(result.sizes).toEqual([48, 32, 20, 16, 28])
   }
 })
 
@@ -93,10 +93,7 @@ test('widths, orientation, doubled layout scale, anchors and public files', asyn
   }
   expect(errors).toEqual([])
 })
-test('public headers, metadata and contact fallback work without hydration', async ({
-  browser,
-  request,
-}) => {
+test('public headers, metadata and contact fallback work without hydration', async ({ browser, request }) => {
   const page = await browser.newPage({ javaScriptEnabled: false })
   try {
     const response = await page.goto('/')
@@ -148,10 +145,7 @@ test('About profile, section links and More menu', async ({ page }) => {
   await expect(profile.locator('.stats')).toBeInViewport({ ratio: 1 })
   await expect(profile.locator('.stats dd')).toHaveText(['5', '3', '8.09 out of 10', '2028'])
   await expect(profile.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', /github.com/)
-  await expect(profile.getByRole('link', { name: 'Open to internships' })).toHaveAttribute(
-    'href',
-    '#contact',
-  )
+  await expect(profile.getByRole('link', { name: 'Open to internships' })).toHaveAttribute('href', '#contact')
   await profile.getByRole('link', { name: /Education/ }).click()
   await expect(page.locator('#education h2')).toBeInViewport()
   await menu.click()
@@ -179,6 +173,7 @@ test('Academic Journey preserves the original artwork, academic scores and mobil
   await expect(section.locator('article')).toHaveCount(3)
   await expect(campus).toHaveAttribute('src', '/images/education/ncu-architecture.png')
   await expect(campus).toHaveAttribute('alt', '')
+  await expect.poll(() => campus.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('campus-1774.webp')
   await campus.evaluate((img: HTMLImageElement) => img.decode())
   expect(await campus.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([
     1774, 887,
@@ -192,9 +187,7 @@ test('Academic Journey preserves the original artwork, academic scores and mobil
   expect(
     await section.evaluate((el) => {
       const title = el.querySelector('h3')!
-      return Math.round(
-        title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight),
-      )
+      return Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight))
     }),
   ).toBe(2)
   for (const width of [1585, 1280, 1024, 768, 430, 390, 375, 320]) {
@@ -319,8 +312,7 @@ test('Hackathon routing animates only while in view with motion enabled', async 
   await expect(diagram).toHaveAttribute('data-running', 'true')
   const wires = diagram.locator('path[pathLength]')
   await expect(wires).toHaveCount(4)
-  const states = () =>
-    wires.evaluateAll((paths) => paths.map((p) => getComputedStyle(p).animationPlayState))
+  const states = () => wires.evaluateAll((paths) => paths.map((p) => getComputedStyle(p).animationPlayState))
   expect(await states()).toEqual(Array(4).fill('running'))
   await page.locator('#experience').evaluate((e) => e.scrollIntoView())
   await expect(diagram).toHaveAttribute('data-running', 'false')
@@ -443,8 +435,7 @@ test('certificates rotate on screen, pause for reading and wrap to the first car
   await expect(title).toHaveText('Psychology of Learning')
   expect(
     await progress.evaluate(
-      (bar) =>
-        getComputedStyle(bar).backgroundColor !== getComputedStyle(bar.parentElement!).backgroundColor,
+      (bar) => getComputedStyle(bar).backgroundColor !== getComputedStyle(bar.parentElement!).backgroundColor,
     ),
   ).toBe(true)
   await expect(title).toHaveText('Reinforcement Learning', { timeout: 7500 })
@@ -583,10 +574,7 @@ test('refresh opens Home while direct links and query parameters still work', as
   await expect(page.locator('#billing summary')).toBeInViewport()
   await page.reload({ waitUntil: 'networkidle' })
   await expect(page).toHaveURL(/\/\?view=test$/)
-  await expect(page.locator('header nav a[href="#hero"]').first()).toHaveAttribute(
-    'aria-current',
-    'location',
-  )
+  await expect(page.locator('header nav a[href="#hero"]').first()).toHaveAttribute('aria-current', 'location')
   await expect(page.locator('h1')).toBeInViewport()
   await page.locator('#contact').evaluate((section) => section.scrollIntoView())
   await page.reload({ waitUntil: 'networkidle' })
@@ -636,9 +624,7 @@ test('static HTML when canvas is unavailable, slow portrait, and 200% CSS zoom',
     document.documentElement.style.zoom = '200%'
   })
   await expect(page.locator('header .more-trigger > svg')).toBeVisible()
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
-    1,
-  )
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
   await page.locator('header .cv').click()
   await expect(page.locator('#resume h2')).toBeInViewport()
 })
@@ -653,18 +639,209 @@ test('Quick View at contact and hidden tab suspension', async ({ page }) => {
   await expect(page.locator('#contact form')).toBeInViewport()
   await page.getByText('Back to top').click()
   await expect(page.locator('#hero canvas')).toBeVisible()
-  const snapshot = () =>
-    page.locator('#hero canvas').evaluate((el) => (el as HTMLCanvasElement).toDataURL().slice(-12000))
+  // WebGL clears its drawing buffer after presentation. Compare the
+  // composited pixels the user sees, without retaining a GPU back buffer.
+  const box = (await page.locator('#hero canvas').boundingBox())!
+  const clip = { x: box.x + box.width / 2 - 120, y: box.y + box.height / 2 - 120, width: 240, height: 240 }
+  const snapshot = () => page.screenshot({ clip })
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, value: true })
     document.dispatchEvent(new Event('visibilitychange'))
   })
   const initial = await snapshot()
   await page.waitForTimeout(250)
-  expect((await snapshot()) === initial).toBe(true)
+  expect((await snapshot()).equals(initial)).toBe(true)
   await page.evaluate(() => {
     Reflect.deleteProperty(document, 'hidden')
     document.dispatchEvent(new Event('visibilitychange'))
   })
-  await expect.poll(async () => (await snapshot()) === initial).toBe(false)
+  await expect.poll(async () => (await snapshot()).equals(initial)).toBe(false)
+})
+
+test('polar bear and crystal switch, rotate and pause with fallback artwork', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error' && /shader|webgl/i.test(message.text())) errors.push(message.text())
+  })
+  await open(page)
+  const slot = page.locator('#hero .terrain')
+  const handle = slot.locator('.sculpture-handle')
+  const sound = slot.getByRole('button', { name: 'Wind sound' })
+  await expect(sound).toHaveAttribute('aria-pressed', 'false')
+  await sound.click()
+  await expect(sound).toHaveAttribute('aria-pressed', 'true')
+  const bear = slot.getByRole('button', { name: 'Polar bear', exact: true })
+  const crystal = slot.getByRole('button', { name: 'Ice crystal', exact: true })
+  await expect(bear).toHaveAttribute('aria-pressed', 'true')
+  const available = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
+  if (available) {
+    await expect(slot).toHaveAttribute('data-renderer', 'webgl2')
+    await handle.press('Enter')
+    await expect(crystal).toHaveAttribute('aria-pressed', 'true')
+    await expect(slot.getByRole('link', { name: 'View projects' })).toBeVisible()
+    await handle.hover()
+    await page.mouse.down()
+    await page.mouse.move(870, 420, { steps: 8 })
+    await page.mouse.up()
+    await expect(slot).toHaveAttribute('data-model', 'crystal')
+    await page.locator('#hero .motion').click()
+    await expect(handle).toBeHidden()
+    await bear.click()
+    await expect(slot).toHaveAttribute('data-model', 'bear')
+    await page.locator('#hero .motion').click()
+    await expect(handle).toBeVisible()
+    await crystal.press('Enter')
+  } else await crystal.click()
+  await sound.click()
+  await expect(sound).toHaveAttribute('aria-pressed', 'false')
+  await page.getByRole('switch').click()
+  await expect(handle).toBeHidden()
+  await expect(slot).toHaveCSS('background-image', /ice-crystal\.webp/)
+  await bear.click()
+  await expect(slot).toHaveCSS('background-image', /polar-bear\.webp/)
+  await expect(slot).toHaveAttribute('data-renderer', 'canvas')
+  expect(errors).toEqual([])
+})
+
+test('phone taps change the sculpture and its project link opens the work', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
+  await open(page)
+  const slot = page.locator('#hero .terrain')
+  const available = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
+  if (available) await slot.locator('.sculpture-handle').tap()
+  else await slot.getByRole('button', { name: 'Ice crystal', exact: true }).tap()
+  await expect(slot).toHaveAttribute('data-model', 'crystal')
+  await expect(page.locator('.snow-cursor')).toHaveCount(0)
+  await slot.getByRole('link', { name: 'View projects' }).tap()
+  await expect(page).toHaveURL(/#projects$/)
+  await page.close()
+})
+
+test('project cases preserve reading position and focus, including on touch', async ({ browser }) => {
+  for (const hasTouch of [false, true]) {
+    const page = await browser.newPage({
+      hasTouch,
+      viewport: hasTouch ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+    })
+    await open(page, '#projects')
+    for (const id of ['seismic', 'calroad', 'traffic']) {
+      const chapter = page.locator('[data-chapter=' + id + ']')
+      await chapter.evaluate((el) => el.scrollIntoView())
+      const button = chapter.getByRole('button')
+      const offset = await page.evaluate(() => scrollY)
+      if (hasTouch) await button.tap()
+      else await button.press('Enter')
+      const panel = page.getByRole('dialog')
+      await expect(panel).toHaveAccessibleName(await chapter.locator('h3').innerText())
+      await expect(panel).toContainText('Evaluation')
+      await expect(panel.getByRole('link', { name: 'GitHub' })).toBeVisible()
+      if (hasTouch) await panel.getByRole('button', { name: 'Close' }).tap()
+      else await page.keyboard.press('Escape')
+      await expect(panel).toBeHidden()
+      if (!hasTouch) await expect(button).toBeFocused()
+      expect(Math.abs((await page.evaluate(() => scrollY)) - offset)).toBeLessThanOrEqual(1)
+    }
+    await page.close()
+  }
+})
+
+test('skill and social selections drive the decorative scenes', async ({ page }) => {
+  await open(page, '#skills')
+  await page.getByRole('button', { name: 'Java', exact: true }).click()
+  await expect(page.locator('[data-scene=network]')).toHaveAttribute('data-skill', 'Java')
+  const contact = page.locator('#contact')
+  await contact.evaluate((el) => el.scrollIntoView())
+  const slot = contact.locator('[data-scene=letters]')
+  await expect(slot.locator('canvas')).toBeVisible()
+  await contact.getByRole('link', { name: 'LinkedIn' }).focus()
+  await expect(slot).toHaveAttribute('data-word', 'LinkedIn')
+  await contact.getByLabel('Name', { exact: true }).focus()
+  await expect(slot).toHaveAttribute('data-word', 'NS')
+})
+
+test('a hover sweep displaces grains in 3D, coasts and returns to rest without a click', async ({ page }) => {
+  // Sample a small subset of real offsets from the simulation pass. Keep
+  // synchronous GPU readback entirely outside the production renderer.
+  await page.addInitScript(() => {
+    if (!window.WebGL2RenderingContext) return
+    const gl = WebGL2RenderingContext.prototype
+    const draw = gl.drawArrays
+    // Coats are contiguous now. Sample the original block and the full height
+    // of the simulation texture, including the face crossed by this stroke.
+    const data = new Float32Array(32 * 32 * 4)
+    const strip = new Float32Array(8 * 1024 * 4)
+    let previous = -Infinity
+    gl.drawArrays = function (mode, first, count) {
+      draw.call(this, mode, first, count)
+      if (mode !== this.POINTS || count < 65000 || performance.now() - previous < 65) return
+      if (!this.getParameter(this.FRAMEBUFFER_BINDING)) return
+      previous = performance.now()
+      this.readPixels(0, 0, 32, 32, this.RGBA, this.FLOAT, data)
+      const rows = this.getParameter(this.VIEWPORT)[3]
+      this.readPixels(32, 0, 8, rows, this.RGBA, this.FLOAT, strip)
+      let planar = 0,
+        depth = 0
+      for (const pixels of [data, strip.subarray(0, rows * 8 * 4)]) {
+        for (let i = 0; i < pixels.length; i += 4) {
+          planar += pixels[i] ** 2 + pixels[i + 1] ** 2
+          depth += pixels[i + 2] ** 2
+        }
+      }
+      const state = document.documentElement.dataset
+      state.offset = String(planar)
+      state.depth = String(depth)
+      state.measured = String(previous)
+    }
+  })
+  await open(page)
+  const supported = await page.evaluate(
+    () => !!document.createElement('canvas').getContext('webgl2')?.getExtension('EXT_color_buffer_float'),
+  )
+  test.skip(!supported, 'Reading float render targets requires EXT_color_buffer_float')
+  const slot = page.locator('#hero .terrain')
+  await expect(slot).toHaveAttribute('data-renderer', 'webgl2')
+  const { x, y, width, height } = (await slot.boundingBox())!
+  const energy = () => page.evaluate(() => Number(document.documentElement.dataset.offset))
+  await page.mouse.move(x + width * 0.17, y + height * 0.39)
+  await page.mouse.move(x + width * 0.83, y + height * 0.39, { steps: 8 })
+  await expect.poll(energy).toBeGreaterThan(1)
+  const peak = await energy()
+  expect(await page.evaluate(() => Number(document.documentElement.dataset.depth))).toBeGreaterThan(0)
+  const measured = () => page.evaluate(() => document.documentElement.dataset.measured)
+  const initial = await measured()
+  await expect.poll(measured).not.toBe(initial)
+  expect(await energy()).toBeGreaterThan(0)
+  await expect.poll(energy).toBeLessThan(peak * 0.01)
+  await expect
+    .poll(() => page.evaluate(() => performance.now() - Number(document.documentElement.dataset.measured)), {
+      timeout: 8000,
+    })
+    .toBeGreaterThan(350)
+  await expect(slot).toHaveAttribute('data-model', 'bear')
+})
+
+test('wheel travel eases in both directions and yields to keyboard and links', async ({ page }) => {
+  await open(page)
+  await page.mouse.move(90, 420)
+  const y = () => page.evaluate(() => scrollY)
+  await page.evaluate(() => {
+    const root = document.documentElement
+    addEventListener('scroll', () => {
+      if (scrollY > 0 && scrollY < 420) root.dataset.intermediate = 'true'
+    })
+  })
+  await page.mouse.wheel(0, 420)
+  await expect.poll(y).toBe(420)
+  await expect(page.locator('html')).toHaveAttribute('data-intermediate', 'true')
+  await page.mouse.wheel(0, -250)
+  await expect.poll(y).toBe(170)
+  await page.mouse.wheel(0, 900)
+  await expect.poll(y).toBeGreaterThan(190)
+  await page.keyboard.press('Home')
+  await expect.poll(y).toBe(0)
+  await page.mouse.wheel(0, 880)
+  await page.locator('header .cv').click()
+  await expect(page.locator('#resume h2')).toBeInViewport()
+  await expect(page).toHaveURL(/#resume$/)
 })

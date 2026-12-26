@@ -16,16 +16,16 @@ export const profile = {
 
 export const navLinks = [
   ['hero', 'Home'],
+  ['projects', 'Projects'],
   ['about', 'About'],
   ['skills', 'Skills'],
-  ['projects', 'Projects'],
   ['experience', 'Experience'],
 ]
 
 export const sectionIndex = [
-  ...navLinks.slice(0, 2),
+  ...navLinks.slice(0, 3),
   ['education', 'Education'],
-  ...navLinks.slice(2),
+  ...navLinks.slice(3),
   ['certifications', 'Certificates'],
   ['achievements', 'Achievements'],
   ['hackathons', 'Hackathons'],

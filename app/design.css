@@ -3,7 +3,7 @@
 :root {
   --tablet-step: clamp(0rem, (100vw - 26.875rem) / 338, 0.0625rem);
   --desktop-step: clamp(0rem, (100vw - 48rem) / 512, 0.0625rem);
-  --font-hero: calc(2.75rem + 16 * var(--tablet-step) + 12 * var(--desktop-step));
+  --font-hero: calc(3rem + 12 * var(--tablet-step) + 32 * var(--desktop-step));
   --font-subtitle: calc(1.25rem + 4 * var(--tablet-step) + 4 * var(--desktop-step));
   --font-section-title: calc(2rem + 6 * var(--tablet-step) + 6 * var(--desktop-step));
   --font-subsection-title: calc(1.4375rem + 3 * var(--tablet-step) + 4 * var(--desktop-step));

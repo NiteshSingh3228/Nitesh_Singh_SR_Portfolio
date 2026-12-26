@@ -67,13 +67,13 @@
   appearance: none;
   line-height: 1.4;
   padding-right: 36px;
-  background: #0e191c
+  background: #0e1c2c
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23b4c1c6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
     no-repeat right 12px center;
 }
 .toolbar select:hover,
 .search:hover {
-  border-color: #62827d;
+  border-color: #6495b9;
 }
 .search,
 select,
@@ -85,8 +85,8 @@ textarea {
   border-radius: 8px;
   align-items: center;
   gap: 10px;
-  border: 1px solid #354448;
-  background: #0e191c;
+  border: 1px solid #3a4e66;
+  background: #0e1c2c;
   font-size: var(--font-input);
   min-height: var(--control-height);
   padding: var(--space-8) var(--space-12);
@@ -186,7 +186,7 @@ dialog {
   height: 100dvh;
   max-width: none;
   max-height: none;
-  background: #080f12fa;
+  background: #09121efa;
   color: var(--ink);
   margin: 0;
   overflow: hidden;
@@ -330,9 +330,6 @@ footer small {
   width: 64px;
   height: 42px;
   color: var(--mint);
-}
-.signature:has(canvas) .mark {
-  display: none;
 }
 @container portfolio (max-width: 960px) {
   .split,

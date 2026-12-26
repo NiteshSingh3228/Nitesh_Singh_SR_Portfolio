@@ -84,6 +84,7 @@ export function SkillsSection() {
           ))}
         </ul>
         <aside aria-live="polite">
+          <div data-scene="network" data-skill={selected} data-links={linked.length} aria-hidden />
           {selected ? (
             <>
               <small>Selected skill</small>

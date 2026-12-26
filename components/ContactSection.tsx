@@ -9,6 +9,7 @@ export function ContactSection() {
   const [state, setState] = useState<'ready' | 'sending' | 'error' | 'sent'>('ready')
   const [error, setError] = useState('')
   const [sound, setSound] = useState(true)
+  const [highlight, setHighlight] = useState('NS')
   const submitting = useRef(false)
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -41,18 +42,28 @@ export function ContactSection() {
     }
   }
   return (
-    <section className="wrap chapter split" id="contact">
+    <section className="chapter split" id="contact">
       <div>
         <h2 className="heading">Get in touch</h2>
         <p>Have an internship opening, a project idea or a question about my work?</p>
         <TextLink href={'mailto:' + profile.email}>{profile.email}</TextLink>
-        <div className="links">
+        <div
+          className="links"
+          onPointerOver={(e) => {
+            const name = (e.target as Element).closest('a')?.textContent
+            if (name) setHighlight(name)
+          }}
+          onPointerLeave={() => setHighlight('NS')}
+          onFocus={(e) => setHighlight(e.target.textContent || 'NS')}
+          onBlur={() => setHighlight('NS')}
+        >
           {Object.entries(profile.socials).map(([name, link]) => (
             <TextLink key={name} href={link}>
               {{ github: 'GitHub', linkedin: 'LinkedIn', instagram: 'Instagram', upwork: 'Upwork' }[name]}
             </TextLink>
           ))}
         </div>
+        <div data-scene="letters" data-word={highlight} aria-hidden />
       </div>
       <form
         method="post"

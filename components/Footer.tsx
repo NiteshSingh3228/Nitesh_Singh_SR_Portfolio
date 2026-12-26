@@ -5,7 +5,7 @@ import { Monogram } from './Elements'
 export function Footer() {
   return (
     <footer className="wrap">
-      <div className="signature" data-scene="signature" aria-hidden="true">
+      <div className="signature" aria-hidden="true">
         <Monogram />
       </div>
       <small>© {new Date().getFullYear()} Nitesh Singh</small>

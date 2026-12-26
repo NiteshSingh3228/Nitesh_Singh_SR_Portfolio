@@ -4,6 +4,7 @@ import { siteOrigin } from '@/lib/site'
 import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
+import './alpine.css'
 
 const title = 'Nitesh Singh | Applied ML & Data Analytics'
 const description =
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: 'website', url: siteOrigin },
 }
 
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#080f12' }
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#09121e' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

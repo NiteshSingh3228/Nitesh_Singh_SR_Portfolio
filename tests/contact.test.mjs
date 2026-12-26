@@ -133,3 +133,25 @@ test('untrusted address headers share a quota, failed deliveries can retry', asy
   for (const code of [502, 502, 502, 429]) assert.equal(await post(valid), code)
   assert.equal(sendMail.mock.callCount(), 3)
 })
+
+test('a stalled request is cancelled at its deadline without opening SMTP', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const create = t.mock.method(nodemailer, 'createTransport', () => {
+    throw Error('Unexpected transport')
+  })
+  process.env.TRUST_PROXY = '1'
+  let cancelled = false
+  const stream = new ReadableStream({ cancel() { cancelled = true } })
+  const pending = POST(new Request('http://localhost/api/contact', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-real-ip': '192.0.2.120' },
+    body: stream,
+    duplex: 'half',
+  }))
+  t.mock.timers.tick(8000)
+  const response = await pending
+  assert.equal(response.status, 408)
+  assert.equal(response.headers.get('cache-control'), 'no-store')
+  assert.equal(cancelled, true)
+  assert.equal(create.mock.callCount(), 0)
+})

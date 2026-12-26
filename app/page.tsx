@@ -23,10 +23,10 @@ export default function Page() {
       <NavigationDock />
       <main id="main">
         <HeroSection />
+        <ProjectsSection />
         <AboutSection />
         <EducationSection />
         <SkillsSection />
-        <ProjectsSection />
         <ExperienceSection />
         <CertificationsSection />
         <AchievementsSection />
